@@ -1,3 +1,4 @@
+
 import { router, useLocalSearchParams } from "expo-router";
 import {
   Image,
@@ -8,9 +9,11 @@ import {
   View,
 } from "react-native";
 import products from "../constants/products";
+import { useCart } from "../context/CartContext";
 
 export default function ProductDetails() {
   const { id } = useLocalSearchParams();
+  const { addToCart } = useCart();
 
   const product = products.find((item) => item.id === id);
 
@@ -25,6 +28,11 @@ export default function ProductDetails() {
       </View>
     );
   }
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    alert("Product added to cart!");
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -43,7 +51,9 @@ export default function ProductDetails() {
 
         <Text style={styles.name}>{product.name}</Text>
 
-        <Text style={styles.price}>Rs. {product.price.toLocaleString()}</Text>
+        <Text style={styles.price}>
+          Rs. {product.price.toLocaleString()}
+        </Text>
 
         <View style={styles.infoRow}>
           <View style={styles.conditionBox}>
@@ -61,11 +71,13 @@ export default function ProductDetails() {
 
         <Text style={styles.description}>{product.description}</Text>
 
-        <Text style={styles.category}>Category: {product.category}</Text>
+        <Text style={styles.category}>
+          Category: {product.category}
+        </Text>
 
         <Pressable
           style={styles.cartButton}
-          onPress={() => alert("Product added to cart!")}
+          onPress={handleAddToCart}
         >
           <Text style={styles.cartButtonText}>Add to Cart</Text>
         </Pressable>

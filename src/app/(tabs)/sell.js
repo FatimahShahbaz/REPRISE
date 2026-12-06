@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View
+  View,
 } from "react-native";
 
 export default function SellScreen() {
@@ -77,7 +77,7 @@ export default function SellScreen() {
     });
   }, [register]);
 
-  const categories = ["Clothing", "Shoes", "Bags"];
+  const categories = ["Clothing", "Shoes", "Bags", "Accessories"];
   const conditions = ["Like New", "Good", "Fair"];
 
   const imageUrl = watch("image");
