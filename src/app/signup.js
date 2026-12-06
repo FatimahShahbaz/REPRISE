@@ -65,7 +65,8 @@ export default function SignupScreen() {
 
   const onSubmit = (data) => {
     console.log("Registration Details:", data);
-    alert("Registration form submitted successfully!");
+    alert("Account created successfully! Please sign in.");
+    router.replace("/");
   };
 
   return (

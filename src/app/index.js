@@ -48,7 +48,7 @@ export default function LoginScreen() {
 
   const onSubmit = (data) => {
     console.log("Login Details:", data);
-    alert("Login form submitted successfully!");
+    router.replace("/(tabs)");
   };
 
   return (
