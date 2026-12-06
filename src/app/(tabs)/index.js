@@ -12,7 +12,7 @@ import { router } from "expo-router";
 import ProductCard from "../../components/ProductCard";
 import products from "../../constants/products";
 
-const categories = ["All", "Clothing", "Shoes", "Bags"];
+const categories = ["All", "Clothing", "Shoes", "Bags", "Accessories"];
 
 export default function HomeScreen() {
   const [search, setSearch] = useState("");

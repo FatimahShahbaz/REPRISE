@@ -1,4 +1,3 @@
-
 import { router, useLocalSearchParams } from "expo-router";
 import {
   Image,
@@ -31,7 +30,7 @@ export default function ProductDetails() {
 
   const handleAddToCart = () => {
     addToCart(product);
-    alert("Product added to cart!");
+    router.push("/cart");
   };
 
   return (
@@ -51,9 +50,7 @@ export default function ProductDetails() {
 
         <Text style={styles.name}>{product.name}</Text>
 
-        <Text style={styles.price}>
-          Rs. {product.price.toLocaleString()}
-        </Text>
+        <Text style={styles.price}>Rs. {product.price.toLocaleString()}</Text>
 
         <View style={styles.infoRow}>
           <View style={styles.conditionBox}>
@@ -71,14 +68,9 @@ export default function ProductDetails() {
 
         <Text style={styles.description}>{product.description}</Text>
 
-        <Text style={styles.category}>
-          Category: {product.category}
-        </Text>
+        <Text style={styles.category}>Category: {product.category}</Text>
 
-        <Pressable
-          style={styles.cartButton}
-          onPress={handleAddToCart}
-        >
+        <Pressable style={styles.cartButton} onPress={handleAddToCart}>
           <Text style={styles.cartButtonText}>Add to Cart</Text>
         </Pressable>
       </View>

@@ -1,11 +1,5 @@
 import { router } from "expo-router";
-import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View
-} from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { useCart } from "../../context/CartContext";
 
 export default function OrdersScreen() {
@@ -46,11 +40,8 @@ export default function OrdersScreen() {
       <View style={styles.divider} />
 
       <Text style={styles.sectionTitle}>Delivery Details</Text>
-
       <Text style={styles.detailText}>Name: {item.customer.name}</Text>
-
       <Text style={styles.detailText}>Phone: {item.customer.phone}</Text>
-
       <Text style={styles.detailText}>Address: {item.customer.address}</Text>
 
       <View style={styles.paymentRow}>
@@ -72,12 +63,18 @@ export default function OrdersScreen() {
         <Text style={styles.subtitle}>
           View your order history and details.
         </Text>
+
+        <Pressable
+          style={styles.sellerButton}
+          onPress={() => router.push("/seller-orders")}
+        >
+          <Text style={styles.sellerButtonText}>📦 Manage Received Orders</Text>
+        </Pressable>
       </View>
 
       {orders.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Text style={styles.emptyTitle}>No orders yet</Text>
-
           <Text style={styles.emptyText}>
             Your completed orders will appear here.
           </Text>
@@ -121,6 +118,18 @@ const styles = StyleSheet.create({
     color: "#8F8178",
     fontSize: 14,
     marginTop: 6,
+  },
+  sellerButton: {
+    backgroundColor: "#722F37",
+    padding: 13,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 18,
+  },
+  sellerButtonText: {
+    color: "#FAF7F2",
+    fontSize: 14,
+    fontWeight: "bold",
   },
   listContent: {
     paddingHorizontal: 18,

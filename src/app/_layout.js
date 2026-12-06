@@ -10,6 +10,7 @@ export default function RootLayout() {
         <Stack.Screen name="product-details" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="checkout" />
+        <Stack.Screen name="seller-orders" />
       </Stack>
     </CartProvider>
   );
