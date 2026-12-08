@@ -32,6 +32,14 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
+        name="wishlist"
+        options={{
+          title: "Wishlist",
+          tabBarIcon: () => <Text style={{ fontSize: 20 }}>❤️</Text>,
+        }}
+      />
+
+      <Tabs.Screen
         name="sell"
         options={{
           title: "Sell",

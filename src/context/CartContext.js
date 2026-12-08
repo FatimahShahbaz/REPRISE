@@ -5,6 +5,7 @@ const CartContext = createContext();
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [wishlistItems, setWishlistItems] = useState([]);
 
   const addToCart = (product) => {
     setCartItems((currentItems) => {
@@ -41,9 +42,7 @@ export function CartProvider({ children }) {
     );
   };
 
-  const clearCart = () => {
-    setCartItems([]);
-  };
+  const clearCart = () => setCartItems([]);
 
   const placeOrder = (orderDetails) => {
     const newOrder = {
@@ -56,16 +55,40 @@ export function CartProvider({ children }) {
     setOrders((currentOrders) => [newOrder, ...currentOrders]);
   };
 
+  const addToWishlist = (product) => {
+    setWishlistItems((currentItems) => {
+      const alreadyExists = currentItems.some((item) => item.id === product.id);
+
+      if (alreadyExists) return currentItems;
+
+      return [...currentItems, product];
+    });
+  };
+
+  const removeFromWishlist = (id) => {
+    setWishlistItems((currentItems) =>
+      currentItems.filter((item) => item.id !== id),
+    );
+  };
+
+  const isInWishlist = (id) => {
+    return wishlistItems.some((item) => item.id === id);
+  };
+
   return (
     <CartContext.Provider
       value={{
         cartItems,
         orders,
+        wishlistItems,
         addToCart,
         removeFromCart,
         updateQuantity,
         clearCart,
         placeOrder,
+        addToWishlist,
+        removeFromWishlist,
+        isInWishlist,
       }}
     >
       {children}

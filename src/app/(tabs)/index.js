@@ -13,10 +13,14 @@ import ProductCard from "../../components/ProductCard";
 import products from "../../constants/products";
 
 const categories = ["All", "Clothing", "Shoes", "Bags", "Accessories"];
+const conditions = ["All", "Like New", "Good"];
 
 export default function HomeScreen() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCondition, setSelectedCondition] = useState("All");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
@@ -26,7 +30,22 @@ export default function HomeScreen() {
     const matchesCategory =
       selectedCategory === "All" || product.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
+    const matchesCondition =
+      selectedCondition === "All" || product.condition === selectedCondition;
+
+    const matchesMinPrice =
+      minPrice.trim() === "" || product.price >= Number(minPrice);
+
+    const matchesMaxPrice =
+      maxPrice.trim() === "" || product.price <= Number(maxPrice);
+
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesCondition &&
+      matchesMinPrice &&
+      matchesMaxPrice
+    );
   });
 
   const renderProduct = ({ item }) => (
@@ -100,6 +119,68 @@ export default function HomeScreen() {
               ))}
             </View>
 
+            <Text style={styles.sectionTitle}>Price Range</Text>
+
+            <View style={styles.priceContainer}>
+              <TextInput
+                style={styles.priceInput}
+                placeholder="Min price"
+                placeholderTextColor="#A69A91"
+                keyboardType="numeric"
+                value={minPrice}
+                onChangeText={setMinPrice}
+              />
+
+              <Text style={styles.toText}>to</Text>
+
+              <TextInput
+                style={styles.priceInput}
+                placeholder="Max price"
+                placeholderTextColor="#A69A91"
+                keyboardType="numeric"
+                value={maxPrice}
+                onChangeText={setMaxPrice}
+              />
+            </View>
+
+            <Text style={styles.sectionTitle}>Condition</Text>
+
+            <View style={styles.categoryContainer}>
+              {conditions.map((condition) => (
+                <Pressable
+                  key={condition}
+                  style={[
+                    styles.categoryButton,
+                    selectedCondition === condition && styles.selectedCategory,
+                  ]}
+                  onPress={() => setSelectedCondition(condition)}
+                >
+                  <Text
+                    style={[
+                      styles.categoryText,
+                      selectedCondition === condition &&
+                        styles.selectedCategoryText,
+                    ]}
+                  >
+                    {condition}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+
+            <Pressable
+              style={styles.clearButton}
+              onPress={() => {
+                setSearch("");
+                setSelectedCategory("All");
+                setSelectedCondition("All");
+                setMinPrice("");
+                setMaxPrice("");
+              }}
+            >
+              <Text style={styles.clearText}>Clear All Filters</Text>
+            </Pressable>
+
             <View style={styles.productHeading}>
               <Text style={styles.sectionTitle}>Available Products</Text>
               <Text style={styles.productCount}>
@@ -112,7 +193,7 @@ export default function HomeScreen() {
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyTitle}>No products found</Text>
             <Text style={styles.emptyText}>
-              Try another search or category.
+              Try changing your search or filters.
             </Text>
           </View>
         }
@@ -208,6 +289,47 @@ const styles = StyleSheet.create({
 
   selectedCategoryText: {
     color: "#FAF7F2",
+  },
+
+  priceContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginTop: 13,
+    marginBottom: 25,
+  },
+
+  priceInput: {
+    flex: 1,
+    height: 45,
+    backgroundColor: "#FAF7F2",
+    borderWidth: 1,
+    borderColor: "#E5D9CC",
+    borderRadius: 9,
+    paddingHorizontal: 12,
+    color: "#302824",
+    fontSize: 13,
+  },
+
+  toText: {
+    color: "#8F8178",
+    fontSize: 13,
+  },
+
+  clearButton: {
+    alignSelf: "flex-start",
+    paddingVertical: 8,
+    paddingHorizontal: 13,
+    borderWidth: 1,
+    borderColor: "#722F37",
+    borderRadius: 7,
+    marginBottom: 22,
+  },
+
+  clearText: {
+    color: "#722F37",
+    fontSize: 12,
+    fontWeight: "600",
   },
 
   productHeading: {
